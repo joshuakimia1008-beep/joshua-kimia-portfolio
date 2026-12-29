@@ -138,6 +138,10 @@ export async function generateMetadata(): Promise<Metadata> {
       },
     },
 
+    verification: {
+      google: "-b4u2qDBmvSA-aXZJ4Aw9hykJEen3mKd1PMXMEnl2U4",
+    },
+
     icons: settings?.faviconUrl
       ? {
           icon: settings.faviconUrl,
