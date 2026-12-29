@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 
 type Credential = {
@@ -197,19 +198,17 @@ export default function CertificationCarousel({
                     Issued {credential.issueDate}
                     {credential.expiryDate ? ` · Expires ${credential.expiryDate}` : " · No expiry"}
                   </p>
-                  {isActive && credential.credentialUrl ? (
-                    <a
+                  {isActive ? (
+                    <Link
                       className="credential-verify"
-                      href={credential.credentialUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`View credential for ${credential.title} (opens in a new tab)`}
+                      href={`/certifications/${credential.id}`}
+                      aria-label={`View credential for ${credential.title}`}
                     >
                       View credential <span aria-hidden="true">↗</span>
-                    </a>
+                    </Link>
                   ) : (
                     <span className="credential-verify credential-verify-muted">
-                      {credential.credentialUrl ? "Select to view credential" : "Credential earned"}
+                      Select to view credential
                     </span>
                   )}
                 </div>

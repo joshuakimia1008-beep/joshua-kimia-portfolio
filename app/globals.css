@@ -11977,3 +11977,452 @@ html[data-theme="dark"] .timeline .tl-entry.is-reached::before {
     animation: none !important;
   }
 }
+
+/* ==========================================================================
+   CERTIFICATE DETAIL PAGE & 3D VIEWER
+   ========================================================================== */
+
+.cert-detail-page {
+  min-height: calc(100vh - 140px);
+  padding: 6.5rem 0 4.5rem;
+}
+
+.cert-detail-nav {
+  margin-bottom: 1.5rem;
+}
+
+.cert-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: inherit;
+  text-decoration: none;
+  opacity: 0.85;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.cert-back-link:hover {
+  opacity: 1;
+  transform: translateX(-2px);
+}
+
+.cert-detail-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr);
+  gap: 2.25rem;
+  align-items: start;
+}
+
+.cert-detail-viewer {
+  border-radius: 16px;
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  background: radial-gradient(circle at 50% 45%, rgba(255, 255, 255, 0.9), rgba(241, 245, 249, 0.85));
+  padding: 1.25rem;
+}
+
+.cert-3d-stage {
+  display: flex;
+  flex-direction: column;
+  height: 480px;
+}
+
+.cert-3d-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 0.75rem;
+  font-size: 0.82rem;
+  opacity: 0.75;
+}
+
+.cert-3d-reset {
+  border: 1px solid rgba(15, 23, 42, 0.18);
+  background: #ffffff;
+  color: #0f172a;
+  border-radius: 999px;
+  padding: 0.35rem 0.85rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.cert-3d-loading,
+.cert-detail-loading,
+.cert-3d-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.85rem;
+  min-height: 360px;
+  text-align: center;
+  opacity: 0.75;
+}
+
+.cert-3d-spinner {
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  border: 2.5px solid rgba(29, 78, 216, 0.2);
+  border-top-color: #1d4ed8;
+  animation: cert-spin 0.8s linear infinite;
+}
+
+@keyframes cert-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.cert-3d-fallback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+}
+
+.cert-3d-fallback-img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+.cert-pdf-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.cert-pdf-frame {
+  width: 100%;
+  height: 520px;
+  border: 0;
+  border-radius: 10px;
+  background: #ffffff;
+}
+
+.cert-detail-meta-card {
+  border-radius: 16px;
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  background: #ffffff;
+  padding: 1.75rem;
+}
+
+.cert-detail-issuer {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #1d4ed8;
+  margin-bottom: 0.45rem;
+}
+
+.cert-detail-title {
+  font-size: clamp(1.4rem, 2.2vw, 1.9rem);
+  line-height: 1.25;
+  margin: 0 0 1.25rem;
+  color: #0f172a;
+}
+
+.cert-detail-list {
+  margin: 0 0 1.5rem;
+  border-top: 1px solid rgba(15, 23, 42, 0.08);
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+  padding: 0.9rem 0;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.cert-detail-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.cert-detail-row dt {
+  font-size: 0.85rem;
+  color: #64748b;
+}
+
+.cert-detail-row dd {
+  margin: 0;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.cert-detail-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.cert-verify-btn,
+.cert-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: #0b1f3a;
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding: 0.7rem 1.25rem;
+  border-radius: 999px;
+}
+
+.cert-secondary-btn {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid rgba(15, 23, 42, 0.16);
+  color: #0f172a;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding: 0.7rem 1.2rem;
+  border-radius: 999px;
+}
+
+.cert-not-found {
+  max-width: 520px;
+  margin: 3rem auto;
+  text-align: center;
+  padding: 2.5rem 1.75rem;
+  border-radius: 16px;
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  background: #ffffff;
+}
+
+.cert-not-found h1 {
+  margin: 0 0 0.6rem;
+  color: #0f172a;
+}
+
+.cert-not-found p {
+  margin: 0 0 1.5rem;
+  color: #64748b;
+}
+
+@media (max-width: 900px) {
+  .cert-detail-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cert-3d-stage {
+    height: 360px;
+  }
+}
+
+/* Minimal alignment for social brand icons in Footer Connect column */
+.footer-column a.footer-social-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+}
+
+.footer-social-icon {
+  flex-shrink: 0;
+}
+
+/* =========================================
+   DIRECTIONAL CURSOR — LIQUID GLASS PRISM
+========================================= */
+
+html.dc-active,
+html.dc-active *,
+html.dc-active *::before,
+html.dc-active *::after {
+  cursor: none !important;
+}
+
+html.dc-active.dc-keep-pointer .credential-stage,
+html.dc-active.dc-keep-pointer .credential-card.is-active,
+html.dc-active.dc-keep-pointer .credential-card.is-active *,
+html.dc-active.dc-keep-pointer .cert-3d-stage canvas {
+  cursor: grab !important;
+}
+
+html.dc-active.dc-keep-pointer .credential-stage:active,
+html.dc-active.dc-keep-pointer .credential-card.is-active:active,
+html.dc-active.dc-keep-pointer .credential-card.is-active:active *,
+html.dc-active.dc-keep-pointer .cert-3d-stage canvas:active {
+  cursor: grabbing !important;
+}
+
+html.dc-active.dc-keep-pointer a[href],
+html.dc-active.dc-keep-pointer a[href] *,
+html.dc-active.dc-keep-pointer button:not(:disabled),
+html.dc-active.dc-keep-pointer button:not(:disabled) *,
+html.dc-active.dc-keep-pointer [role="button"]:not([aria-disabled="true"]),
+html.dc-active.dc-keep-pointer [role="button"]:not([aria-disabled="true"]) *,
+html.dc-active.dc-keep-pointer select:not(:disabled),
+html.dc-active.dc-keep-pointer summary,
+html.dc-active.dc-keep-pointer summary *,
+html.dc-active.dc-keep-pointer label[for],
+html.dc-active.dc-keep-pointer label[for] *,
+html.dc-active.dc-keep-pointer input[type="checkbox"]:not(:disabled),
+html.dc-active.dc-keep-pointer input[type="radio"]:not(:disabled),
+html.dc-active.dc-keep-pointer input[type="submit"]:not(:disabled),
+html.dc-active.dc-keep-pointer input[type="button"]:not(:disabled),
+html.dc-active.dc-keep-pointer input[type="reset"]:not(:disabled),
+html.dc-active.dc-keep-pointer input[type="file"]:not(:disabled),
+html.dc-active.dc-keep-pointer input[type="range"]:not(:disabled),
+html.dc-active.dc-keep-pointer .credential-card:not(.is-active),
+html.dc-active.dc-keep-pointer .credential-card:not(.is-active) *,
+html.dc-active.dc-keep-pointer .credential-card.is-active a[href],
+html.dc-active.dc-keep-pointer .credential-card.is-active a[href] *,
+html.dc-active.dc-keep-pointer .credential-card.is-active button:not(:disabled),
+html.dc-active.dc-keep-pointer .credential-card.is-active button:not(:disabled) * {
+  cursor: pointer !important;
+}
+
+html.dc-active.dc-keep-text
+  input:not([type="button"]):not([type="submit"]):not([type="reset"]):not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="color"]):not([type="image"]),
+html.dc-active.dc-keep-text textarea,
+html.dc-active.dc-keep-text [contenteditable="true"],
+html.dc-active.dc-keep-text [contenteditable=""] {
+  cursor: text !important;
+}
+
+.directional-cursor {
+  --dc-glass-top: rgba(255, 255, 255, 0.58);
+  --dc-glass-mid: rgba(29, 78, 216, 0.28);
+  --dc-glass-bottom: rgba(14, 165, 233, 0.36);
+  --dc-facet-top-a: rgba(255, 255, 255, 0.52);
+  --dc-facet-top-b: rgba(56, 189, 248, 0.22);
+  --dc-facet-bottom-a: rgba(29, 78, 216, 0.38);
+  --dc-facet-bottom-b: rgba(96, 165, 250, 0.28);
+  --dc-rim-a: rgba(11, 31, 58, 0.78);
+  --dc-rim-peak: rgba(255, 255, 255, 0.96);
+  --dc-rim-b: rgba(56, 189, 248, 0.88);
+  --dc-inner-edge: rgba(255, 255, 255, 0.62);
+  --dc-spine-start: rgba(96, 165, 250, 0.55);
+  --dc-spine-tip: rgba(255, 255, 255, 0.96);
+  --dc-core: rgba(255, 255, 255, 0.96);
+  --dc-core-halo: rgba(96, 165, 250, 0.52);
+  --dc-aura-a: rgba(96, 165, 250, 0.3);
+  --dc-aura-b: rgba(14, 165, 233, 0.14);
+  --dc-cast-shadow: rgba(11, 31, 58, 0.24);
+  --dc-pulse-color: rgba(96, 165, 250, 0.65);
+  --dc-opacity: 0;
+
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 20000;
+  width: 34px;
+  height: 34px;
+  pointer-events: none;
+  visibility: hidden;
+  transform: translate3d(-100px, -100px, 0) translate(-50%, -50%);
+}
+
+.directional-cursor-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform-origin: 50% 50%;
+}
+
+/* Soft chromatic halo cast around the crystal shard */
+.dc-aura {
+  position: absolute;
+  inset: -42%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 46% 50%,
+    var(--dc-aura-a) 0%,
+    var(--dc-aura-b) 36%,
+    transparent 68%
+  );
+  opacity: var(--dc-opacity);
+  pointer-events: none;
+}
+
+/* Grounded elevated shadow matching exact dart polygon (rotation-invariant, keeps backdrop-filter active) */
+.dc-cast-shadow {
+  position: absolute;
+  inset: 0;
+  background: var(--dc-cast-shadow);
+  clip-path: polygon(
+    90.91% 50%,
+    52.27% 27.73%,
+    15.91% 17.05%,
+    35.23% 50%,
+    15.91% 82.95%,
+    52.27% 72.27%
+  );
+  transform: scale(1.05);
+  filter: blur(4px);
+  opacity: var(--dc-opacity);
+  pointer-events: none;
+}
+
+/* True optical glass body that blurs & refracts the live content behind the cursor */
+.dc-glass {
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(
+    90.91% 50%,
+    52.27% 27.73%,
+    15.91% 17.05%,
+    35.23% 50%,
+    15.91% 82.95%,
+    52.27% 72.27%
+  );
+  background: linear-gradient(
+    142deg,
+    var(--dc-glass-top) 0%,
+    var(--dc-glass-mid) 52%,
+    var(--dc-glass-bottom) 100%
+  );
+  -webkit-backdrop-filter: blur(11px) saturate(195%) brightness(1.06);
+  backdrop-filter: blur(11px) saturate(195%) brightness(1.06);
+  opacity: var(--dc-opacity);
+  pointer-events: none;
+}
+
+/* Delicate crystal ripple emitted on click */
+.dc-pulse {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1.25px solid var(--dc-pulse-color);
+  box-shadow: 0 0 12px var(--dc-aura-a);
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.45);
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.directional-cursor-svg,
+.directional-cursor-custom,
+.directional-cursor-custom > svg {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.directional-cursor-svg,
+.directional-cursor-custom {
+  opacity: var(--dc-opacity);
+}
+
+@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .directional-cursor {
+    display: none !important;
+  }
+}

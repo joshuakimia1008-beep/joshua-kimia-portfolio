@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import { tablesDB } from "@/lib/appwrite-server";
+import DirectionalCursor from "@/components/DirectionalCursor";
 import "./globals.css";
 
 const inter = localFont({
@@ -201,6 +202,7 @@ export default function RootLayout({
 
       <body className={`${inter.variable} ${playfair.variable}`}>
         {children}
+        <DirectionalCursor />
       </body>
     </html>
   );

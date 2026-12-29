@@ -1,4 +1,8 @@
 import { tablesDB } from "@/lib/appwrite-server";
+import {
+  normalizeExternalUrl,
+  normalizeLinkedInUrl,
+} from "@/lib/socialLinks";
 import ContactInteractive from "./ContactInteractive";
 
 const databaseId = process.env.APPWRITE_DATABASE_ID!;
@@ -35,11 +39,18 @@ export default async function Contact() {
     }
   }
 
+  const githubUrl = normalizeExternalUrl(settings?.githubUrl);
+  const linkedinUrl = normalizeLinkedInUrl(settings?.linkedinUrl);
+
+  if (settings?.linkedinUrl?.trim() && !linkedinUrl) {
+    console.warn("Invalid LinkedIn URL configured in Appwrite settings.");
+  }
+
   return (
     <ContactInteractive
       email={settings?.contactEmail || "JoshuaKimia1008@gmail.com"}
-      githubUrl={settings?.githubUrl ?? null}
-      linkedinUrl={settings?.linkedinUrl ?? null}
+      githubUrl={githubUrl}
+      linkedinUrl={linkedinUrl}
       resumeUrl={settings?.resumeUrl || "/Joshua-Kimia-CV.pdf"}
       availability={settings?.availability ?? "AVAILABLE"}
       location={settings?.location ?? null}
