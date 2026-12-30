@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
+import { cache } from "react";
 import { tablesDB } from "@/lib/appwrite-server";
 import DirectionalCursor from "@/components/DirectionalCursor";
 import "./globals.css";
@@ -49,9 +50,14 @@ type Settings = {
   seoDescription?: string | null;
   ogImageUrl?: string | null;
   faviconUrl?: string | null;
+  githubUrl?: string | null;
+  linkedinUrl?: string | null;
+  twitterUrl?: string | null;
 };
 
-export async function generateMetadata(): Promise<Metadata> {
+// Wrapped in React cache() so generateMetadata() and RootLayout share a
+// single Appwrite request per render.
+const getSettings = cache(async (): Promise<Settings | null> => {
   let settings: Settings | null = null;
 
   try {
@@ -76,6 +82,24 @@ export async function generateMetadata(): Promise<Metadata> {
       );
     }
   }
+
+  return settings;
+});
+
+function toSafeHttpUrl(value: unknown): string | null {
+  if (typeof value !== "string" || !value.trim()) return null;
+  try {
+    const url = new URL(value.trim());
+    return url.protocol === "http:" || url.protocol === "https:"
+      ? url.toString()
+      : null;
+  } catch {
+    return null;
+  }
+}
+
+export async function generateMetadata(): Promise<Metadata> {
+  const settings = await getSettings();
 
   const title =
     settings?.seoTitle ||
@@ -150,43 +174,56 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-const structuredData = {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Person",
-      "@id": `${siteUrl}/#person`,
-      name: "Joshua Kimia",
-      url: siteUrl,
-      jobTitle: "Software Engineering Student & Developer",
-      description:
-        "Software engineering student and developer based in Abuja, Nigeria, building useful digital experiences.",
-      address: {
-        "@type": "PostalAddress",
-        addressLocality: "Abuja",
-        addressCountry: "NG",
-      },
-    },
-    {
-      "@type": "WebSite",
-      "@id": `${siteUrl}/#website`,
-      url: siteUrl,
-      name: "Joshua Kimia Portfolio",
-      description:
-        "Official portfolio of Joshua Kimia, Software Engineering Student and Developer.",
-      publisher: {
-        "@id": `${siteUrl}/#person`,
-      },
-      inLanguage: "en",
-    },
-  ],
-};
+function buildStructuredData(settings: Settings | null) {
+  const sameAs = Array.from(
+    new Set(
+      [settings?.githubUrl, settings?.linkedinUrl, settings?.twitterUrl]
+        .map(toSafeHttpUrl)
+        .filter((url): url is string => url !== null),
+    ),
+  );
 
-export default function RootLayout({
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": `${siteUrl}/#person`,
+        name: "Joshua Kimia",
+        url: siteUrl,
+        jobTitle: "Software Engineering Student & Developer",
+        description:
+          "Software engineering student and developer based in Abuja, Nigeria, building useful digital experiences.",
+        address: {
+          "@type": "PostalAddress",
+          addressLocality: "Abuja",
+          addressCountry: "NG",
+        },
+        ...(sameAs.length > 0 ? { sameAs } : {}),
+      },
+      {
+        "@type": "WebSite",
+        "@id": `${siteUrl}/#website`,
+        url: siteUrl,
+        name: "Joshua Kimia Portfolio",
+        description:
+          "Official portfolio of Joshua Kimia, Software Engineering Student and Developer.",
+        publisher: {
+          "@id": `${siteUrl}/#person`,
+        },
+        inLanguage: "en",
+      },
+    ],
+  };
+}
+
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const structuredData = buildStructuredData(await getSettings());
+
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
